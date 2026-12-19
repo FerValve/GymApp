@@ -7,6 +7,7 @@ Aplicación iOS en SwiftUI conectada a la API de wger y Cloud Firestore para con
 | Código | Apellidos y nombres |
 |---|---|
 | i202505855 | Valverde Telles Luis Fernado |
+| i202505673 | Vargas Checmapocco Esteban Anthony |
 
 ## Estructura del proyecto
 
