@@ -8,7 +8,9 @@ struct ExerciseImage: View {
         AsyncImage(url: url) { phase in
             switch phase {
             case .success(let image):
-                image.resizable().scaledToFill()
+                image
+                    .resizable()
+                    .scaledToFill()
             case .failure:
                 placeholder(systemImage: "photo")
             default:
@@ -21,6 +23,7 @@ struct ExerciseImage: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
     }
 
@@ -31,9 +34,4 @@ struct ExerciseImage: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.quaternary)
     }
-}
-
-#Preview {
-    ExerciseImage(url: nil)
-        .frame(width: 160, height: 220)
 }

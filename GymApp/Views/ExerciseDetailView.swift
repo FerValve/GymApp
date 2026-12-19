@@ -1,6 +1,6 @@
 import SwiftUI
 
-// P02: detalle · P03: guardar en Firestore
+// P02: detalle . P03: guardar en Firestore
 struct ExerciseDetailView: View {
     let exercise: Exercise
     @Environment(RoutineViewModel.self) private var routine
@@ -8,8 +8,12 @@ struct ExerciseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                ExerciseImage(url: exercise.imageURL)
-                    .frame(height: 360)
+                Color(.secondarySystemBackground)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 260)
+                    .overlay {
+                        ExerciseImage(url: exercise.imageURL)
+                    }
                     .clipShape(.rect(cornerRadius: 16))
 
                 Text(exercise.name)
@@ -26,6 +30,7 @@ struct ExerciseDetailView: View {
                 }
 
                 Text(exercise.summary)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Button {
                     routine.add(exercise)
@@ -33,12 +38,16 @@ struct ExerciseDetailView: View {
                     Label(routine.contains(exercise) ? "En mi rutina" : "Agregar a mi rutina",
                           systemImage: routine.contains(exercise) ? "checkmark" : "plus")
                         .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(routine.contains(exercise))
             }
-            .padding()
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 96)
         }
+        .navigationTitle(exercise.name)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
